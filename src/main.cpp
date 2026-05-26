@@ -10,14 +10,6 @@ int main()
   */
 
   GameEngine* game = GameEngine::getInstance();
- // try
- // {
-	//game->StartNewGame();
- // }
- // catch (const InvalidInputException& ex)
- // {
-	//std::cout << ex.what() << ": Select 1";
- // }
   
   int pos = 0;
   ErrorType inputStatus;
@@ -33,7 +25,7 @@ int main()
 	{
 	  do
 	  {
-		cout << game->getCurrentPlayer()->getName() << "'s imput: ";
+		cout << game->getCurrentPlayer()->getName() << "'s input: ";
 		cin >> pos;
 		inputStatus = game->playerInput(game->getCurrentPlayer(), pos);
 		switch (inputStatus)
@@ -85,17 +77,9 @@ int main()
 	  continue;
   }
 
-  
-
-
-
   char terminate{ '_' };
   cout << "Thank You for Playing !\nPress any key to terminate...";
   cin >> terminate;
-
-
-
-
 
   return 0;
 }

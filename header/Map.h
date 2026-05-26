@@ -25,7 +25,7 @@ public:
   bool checkDiagonalComplete(char sym) const;
   bool checkEmptyCell() const;
 
-  void I_Printable::print(std::ostream& os) const override;
+  void print(std::ostream& os) const override;
   
   virtual ~Map();
 

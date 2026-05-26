@@ -3,14 +3,6 @@
 GameEngine* GameEngine::gameEngine_Ptr = nullptr;
 int GameEngine::round = 1;
 
-//GameEngine::GameEngine() 
-//  : map{ Map() }, playerList{}, currPlayer{nullptr},
-//  winner{ nullptr }, maxScore{0}
-//{
-//
-//}
-
-
 GameEngine::GameEngine() : winner{ NULL }
 {
 
@@ -23,36 +15,6 @@ GameEngine::GameEngine() : winner{ NULL }
     string player1Name = "Player 1";
     string player2Name = "Player 2";
     int randVal = 0;
-    /*switch (gameMode)
-    {
-    case 1:
-      playerList[0] = Player("CPU", 'X');
-      cout << "Enter Player Name: ";
-      cin >> player1Name;
-      playerList[1] = Player(player1Name, 'O');
-      mode = SP;
-      break;
-    case 2:
-      srand(time(0));
-      randVal = (rand() % (2 - 1 + 1)) + 1;
-      cout << "Enter Player 1 Name: ";
-      cin >> player1Name;
-      cout << "Enter Player 2 Name: ";
-      cin >> player2Name;
-      switch (randVal)
-      {
-      case 1:
-        playerList[0] = Player(player1Name, 'X');
-        playerList[1] = Player(player2Name, 'O');
-        break;
-      case 2:
-        playerList[0] = Player(player1Name, 'O');
-        playerList[1] = Player(player2Name, 'X');
-        break;
-      }
-      mode = MP;
-      break;
-    }*/
     srand(time(0));
     randVal = (rand() % (2 - 1 + 1)) + 1;
     cout << "Enter Player 1 Name: ";
