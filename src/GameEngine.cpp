@@ -1,9 +1,9 @@
 #include "GameEngine.h"
 
-GameEngine *GameEngine::gameEngine_Ptr = nullptr;
+GameEngine* GameEngine::gameEngine_Ptr = nullptr;
 int GameEngine::round = 1;
 
-GameEngine::GameEngine() : winner{NULL}
+GameEngine::GameEngine() : winner{ NULL }
 {
 
     int gameMode = 0;
@@ -43,18 +43,18 @@ GameEngine::GameEngine() : winner{NULL}
     std::cout << "***********************************" << std::endl;
 
     std::cout << playerList[0] << "\n"
-              << "------------------\n"
-              << playerList[1] << std::endl;
+        << "------------------\n"
+        << playerList[1] << std::endl;
     std::cout << "***********************************" << std::endl;
     std::cout << "     |     |     \n"
-              << "  " << "1" << "  |  " << "2" << "  |  " << "3" << " \n"
-              << "_____|_____|_____\n"
-              << "     |     |     \n"
-              << "  " << "4" << "  |  " << "5" << "  |  " << "6" << " \n"
-              << "_____|_____|_____\n"
-              << "     |     |     \n"
-              << "  " << "7" << "  |  " << "8" << "  |  " << "9" << " \n"
-              << "     |     |     " << std::endl;
+        << "  " << "1" << "  |  " << "2" << "  |  " << "3" << " \n"
+        << "_____|_____|_____\n"
+        << "     |     |     \n"
+        << "  " << "4" << "  |  " << "5" << "  |  " << "6" << " \n"
+        << "_____|_____|_____\n"
+        << "     |     |     \n"
+        << "  " << "7" << "  |  " << "8" << "  |  " << "9" << " \n"
+        << "     |     |     " << std::endl;
 
     std::cout << "***********************************" << std::endl;
     if (playerList[0].getSymbol() == 'X')
@@ -98,7 +98,7 @@ void GameEngine::startRound()
     std::cout << "***********************************" << std::endl;
 }
 
-ErrorType GameEngine::playerInput(Player *currPlayer, int pos)
+ErrorType GameEngine::playerInput(Player* currPlayer, int pos)
 {
     if (pos >= 1 || pos <= 9)
     {
@@ -111,7 +111,7 @@ ErrorType GameEngine::playerInput(Player *currPlayer, int pos)
         return ErrorType::out_of_bound;
 }
 
-void GameEngine::terminateRound(Player *winner)
+void GameEngine::terminateRound(Player* winner)
 {
     if (winner != NULL)
     {
@@ -183,7 +183,7 @@ void GameEngine::terminateGame()
         std::cout << "!!! " << playerList[1].getName() << " is WINNER !!!" << std::endl;
 }
 
-Player *GameEngine::getCurrentPlayer() const
+Player* GameEngine::getCurrentPlayer() const
 {
     return this->currPlayer;
 }
@@ -196,7 +196,7 @@ void GameEngine::switchCurrentPlayer()
         currPlayer = playerList;
 }
 
-Player *GameEngine::getWinner()
+Player* GameEngine::getWinner()
 {
     return this->winner;
 }
@@ -211,12 +211,12 @@ void GameEngine::resetWinner()
     this->winner = NULL;
 }
 
-void GameEngine::setMap(const Player *curr, const int pos)
+void GameEngine::setMap(const Player* curr, const int pos)
 {
     map.updateMap(pos, curr->getSymbol());
 }
 
-GameEngine *GameEngine::getInstance()
+GameEngine* GameEngine::getInstance()
 {
     if (gameEngine_Ptr == NULL)
     {

@@ -5,24 +5,24 @@
 #include <iostream>
 
 class Map : public I_Printable
-{
+  {
 
-private:
-  char s_map[3][3];
+  private:
+    char s_map[3][3];
 
-public:
-  Map();
+  public:
+    Map();
 
-  void updateMap(const int pos, const char sym);
-  void resetMap();
-  char getPos(int pos) const;
+    void updateMap(const int pos, const char sym);
+    void resetMap();
+    char getPos(int pos) const;
 
-  bool checkRowsComplete(char sym) const;
-  bool checkColumnComplete(char sym) const;
-  bool checkDiagonalComplete(char sym) const;
-  bool checkEmptyCell() const;
+    bool checkRowsComplete(char sym) const;
+    bool checkColumnComplete(char sym) const;
+    bool checkDiagonalComplete(char sym) const;
+    bool checkEmptyCell() const;
 
-  void print(std::ostream &os) const override;
+    void print(std::ostream& os) const override;
 
-  virtual ~Map();
-};
+    virtual ~Map();
+  };

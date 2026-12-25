@@ -1,5 +1,4 @@
 #include "GameEngine.h"
-#include "ErrorTypes.h"
 
 int main()
 {
@@ -8,7 +7,7 @@ int main()
 	 * Instantiate a new GameEngine
 	 */
 
-	GameEngine *game = GameEngine::getInstance();
+	GameEngine* game = GameEngine::getInstance();
 
 	int pos = 0;
 	ErrorType inputStatus;
@@ -75,7 +74,7 @@ int main()
 			continue;
 	}
 
-	char terminate{'_'};
+	char terminate{ '_' };
 	std::cout << "Thank You for Playing !\nPress any key to terminate...";
 	std::cin >> terminate;
 

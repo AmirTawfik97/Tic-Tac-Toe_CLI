@@ -4,14 +4,14 @@ Map::Map()
 {
   for (int i = 0; i < 3; i++)
   {
-	for (int j = 0; j < 3; j++)
-	{
-	  s_map[i][j] = ' ';
-	}
+    for (int j = 0; j < 3; j++)
+    {
+      s_map[i][j] = ' ';
+    }
   }
 }
 
-void Map::updateMap(const int pos,char sym)
+void Map::updateMap(const int pos, char sym)
 {
   switch (pos)
   {
@@ -31,52 +31,52 @@ void Map::resetMap()
 {
   for (int i = 0; i < 3; i++)
   {
-	for (int j = 0; j < 3; j++)
-	{
-	  s_map[i][j] = ' ';
-	}
+    for (int j = 0; j < 3; j++)
+    {
+      s_map[i][j] = ' ';
+    }
   }
 }
 
 bool Map::checkRowsComplete(char sym) const
 {
   if (
-	(s_map[0][0] == sym && s_map[0][1] == sym && s_map[0][2] == sym) ||
-	(s_map[1][0] == sym && s_map[1][1] == sym && s_map[1][2] == sym) ||
-	(s_map[2][0] == sym && s_map[2][1] == sym && s_map[2][2] == sym)
-	)
+    (s_map[0][0] == sym && s_map[0][1] == sym && s_map[0][2] == sym) ||
+    (s_map[1][0] == sym && s_map[1][1] == sym && s_map[1][2] == sym) ||
+    (s_map[2][0] == sym && s_map[2][1] == sym && s_map[2][2] == sym)
+    )
   {
-	return true;
+    return true;
   }
   else
-	return false;
+    return false;
 }
 
 bool Map::checkColumnComplete(char sym) const
 {
   if (
-	(s_map[0][0] == sym && s_map[1][0] == sym && s_map[2][0] == sym) ||
-	(s_map[0][1] == sym && s_map[1][1] == sym && s_map[2][1] == sym) ||
-	(s_map[0][2] == sym && s_map[1][2] == sym && s_map[2][2] == sym)
-	)
+    (s_map[0][0] == sym && s_map[1][0] == sym && s_map[2][0] == sym) ||
+    (s_map[0][1] == sym && s_map[1][1] == sym && s_map[2][1] == sym) ||
+    (s_map[0][2] == sym && s_map[1][2] == sym && s_map[2][2] == sym)
+    )
   {
-	return true;
+    return true;
   }
   else
-	return false;
+    return false;
 }
 
 bool Map::checkDiagonalComplete(char sym) const
 {
   if (
-	(s_map[0][0] == sym && s_map[1][1] == sym && s_map[2][2] == sym) ||
-	(s_map[0][2] == sym && s_map[1][1] == sym && s_map[2][0] == sym)
-	)
+    (s_map[0][0] == sym && s_map[1][1] == sym && s_map[2][2] == sym) ||
+    (s_map[0][2] == sym && s_map[1][1] == sym && s_map[2][0] == sym)
+    )
   {
-	return true;
+    return true;
   }
   else
-	return false;
+    return false;
 
 }
 
@@ -84,11 +84,11 @@ bool Map::checkEmptyCell() const
 {
   for (int i = 0; i < 3; i++)
   {
-	for (int j = 0; j < 3; j++)
-	{
-	  if (s_map[i][j] == ' ')
-		return true;
-	}
+    for (int j = 0; j < 3; j++)
+    {
+      if (s_map[i][j] == ' ')
+        return true;
+    }
   }
   return false;
 }
@@ -96,15 +96,15 @@ bool Map::checkEmptyCell() const
 void Map::print(std::ostream& os) const
 {
   os <<
-	   "     |     |     \n"
-	<< "  " << s_map[0][0] << "  |  " << s_map[0][1] << "  |  " << s_map[0][2] << " \n"
-	<< "_____|_____|_____\n"
-	<< "     |     |     \n"
-	<< "  " << s_map[1][0] << "  |  " << s_map[1][1] << "  |  " << s_map[1][2] << " \n"
-	<< "_____|_____|_____\n"
-	<< "     |     |     \n"
-	<< "  " << s_map[2][0] << "  |  " << s_map[2][1] << "  |  " << s_map[2][2] << " \n"
-	<< "     |     |     ";
+    "     |     |     \n"
+    << "  " << s_map[0][0] << "  |  " << s_map[0][1] << "  |  " << s_map[0][2] << " \n"
+    << "_____|_____|_____\n"
+    << "     |     |     \n"
+    << "  " << s_map[1][0] << "  |  " << s_map[1][1] << "  |  " << s_map[1][2] << " \n"
+    << "_____|_____|_____\n"
+    << "     |     |     \n"
+    << "  " << s_map[2][0] << "  |  " << s_map[2][1] << "  |  " << s_map[2][2] << " \n"
+    << "     |     |     ";
 }
 
 char Map::getPos(const int pos)const
@@ -124,4 +124,4 @@ char Map::getPos(const int pos)const
   }
 }
 
-Map::~Map() { }
+Map::~Map() {}

@@ -17,15 +17,15 @@ public:
   Player();
   Player(std::string name, char sym);
 
-  Player(const Player &player);
-  Player(Player &&player) = default;
+  Player(const Player& player);
+  Player(Player&& player) = default;
 
-  Player &operator=(const Player &player) = default;
-  Player &operator=(Player &&player) = default;
+  Player& operator=(const Player& player) = default;
+  Player& operator=(Player&& player) = default;
 
-  bool operator==(const Player &player);
+  bool operator==(const Player& player);
 
-  virtual void print(std::ostream &os) const override;
+  virtual void print(std::ostream& os) const override;
 
   std::string getName() const;
   void setName(std::string name);
