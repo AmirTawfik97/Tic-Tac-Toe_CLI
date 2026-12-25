@@ -2,7 +2,7 @@
 
 enum class GameMode
 {
-    SP = 1, 
+    SP = 1,
     MP = 2,
     MAX = MP
 };

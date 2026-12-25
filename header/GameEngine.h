@@ -1,14 +1,6 @@
 #pragma once
 
-//#include <vector>
-//using std::vector;
-
 #include <iostream>
-using std::cout;
-using std::endl;
-using std::cin;
-
-#include <time.h>
 
 #include "Map.h"
 #include "Player.h"
@@ -17,50 +9,43 @@ using std::cin;
 #include "GameMode.h"
 #include "RoundStatus.h"
 
-
-
 class GameEngine
 {
 
 private:
   Map map;
   Player playerList[2];
-  Player* currPlayer;
-  Player* winner;
+  Player *currPlayer;
+  Player *winner;
   static int round;
   unsigned int maxScore = 0;
   GameMode mode;
   // Singleton Class
-  static GameEngine* gameEngine_Ptr;
+  static GameEngine *gameEngine_Ptr;
   GameEngine();
 
-  
 public:
-  
-  static GameEngine* getInstance();
-  GameEngine(const GameEngine& GEngine) = delete;
+  static GameEngine *getInstance();
+  GameEngine(const GameEngine &GEngine) = delete;
 
   // Game Engine Functions
-  
+
   void StartNewGame();
   void showPlayerScores() const;
   void printMap() const;
   void startRound();
-  ErrorType playerInput(Player* currPlayer, int pos);
+  ErrorType playerInput(Player *currPlayer, int pos);
   RoundStatus checkWinner();
   bool maxScoreReached();
-  void terminateRound(Player* winner = NULL);
+  void terminateRound(Player *winner = NULL);
   void terminateGame();
-  
-  Player* getCurrentPlayer() const;
+
+  Player *getCurrentPlayer() const;
   void switchCurrentPlayer();
-  Player* getWinner();
+  Player *getWinner();
   void setWinner(Player winner);
   void resetWinner();
-  void setMap(const Player* curr ,const int pos);
-
+  void setMap(const Player *curr, const int pos);
 
   virtual ~GameEngine();
-
 };
-

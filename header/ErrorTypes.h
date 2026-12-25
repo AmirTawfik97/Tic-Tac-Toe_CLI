@@ -1,9 +1,9 @@
 #pragma once
 
-enum class ErrorType 
+enum class ErrorType
 {
-    NoErr = 0, 
-    out_of_bound, 
+    NoErr = 0,
+    out_of_bound,
     invalid,
     MAX = invalid
 };

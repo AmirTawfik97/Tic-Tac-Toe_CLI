@@ -1,7 +1,6 @@
 #include "I_Printable.h"
 
-
-std::ostream& operator<<(std::ostream& os, const I_Printable& obj)
+std::ostream &operator<<(std::ostream &os, const I_Printable &obj)
 {
 
   obj.print(os);
@@ -9,8 +8,4 @@ std::ostream& operator<<(std::ostream& os, const I_Printable& obj)
   return os;
 }
 
-
-I_Printable::~I_Printable()
-{
-
-}
+I_Printable::~I_Printable() {}

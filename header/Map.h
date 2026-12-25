@@ -2,21 +2,18 @@
 
 #include "I_Printable.h"
 
-#include  <string>
-//using std::string;
-
 #include <iostream>
 
-class Map : public I_Printable 
+class Map : public I_Printable
 {
-  
+
 private:
   char s_map[3][3];
 
 public:
   Map();
 
-  void updateMap(const int pos ,const char sym);
+  void updateMap(const int pos, const char sym);
   void resetMap();
   char getPos(int pos) const;
 
@@ -25,10 +22,7 @@ public:
   bool checkDiagonalComplete(char sym) const;
   bool checkEmptyCell() const;
 
-  void print(std::ostream& os) const override;
-  
+  void print(std::ostream &os) const override;
+
   virtual ~Map();
-
-
 };
-

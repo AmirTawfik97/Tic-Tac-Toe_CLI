@@ -2,54 +2,53 @@
 
 unsigned int Player::p_count = 0;
 
-Player::Player() : score{ 0 }
+Player::Player() : score{0}
 {
   if (p_count == 0)
   {
-	this->name = "Player 1";
-	this->symbol = 'X';
+    this->name = "Player 1";
+    this->symbol = 'X';
   }
   else
   {
-	this->name = "Player 2";
-	this->symbol = 'O';
+    this->name = "Player 2";
+    this->symbol = 'O';
   }
   ++p_count;
 }
 
-Player::Player(string name, char sym) : name{ name }, score{ 0 }, symbol{sym}
+Player::Player(std::string name, char sym) : name{name}, score{0}, symbol{sym}
 {
   ++p_count;
 }
 
-Player::Player(const Player& player)
-  : name{ player.name }, score{ player.score }, symbol{ player.symbol }
+Player::Player(const Player &player)
+    : name{player.name}, score{player.score}, symbol{player.symbol}
 {
 }
 
-
-
-bool Player::operator==(const Player& player)
+bool Player::operator==(const Player &player)
 {
   if (name == player.name &&
-	symbol == player.symbol &&
-	score == player.score)
-	return true;
+      symbol == player.symbol &&
+      score == player.score)
+    return true;
   else
-	return false;
+    return false;
 }
 
-void Player::print(std::ostream& os) const
+void Player::print(std::ostream &os) const
 {
-  os << "Player Name: " << this->name <<"[" << this->symbol << "]" << "\n" << "Player Score: " << this->score;
+  os << "Player Name: " << this->name << "[" << this->symbol << "]" << "\n"
+     << "Player Score: " << this->score;
 }
 
-string Player::getName() const
+std::string Player::getName() const
 {
   return this->name;
 }
 
-void Player::setName(string name)
+void Player::setName(std::string name)
 {
   this->name = name;
 }
@@ -72,9 +71,9 @@ char Player::getSymbol() const
 void Player::toggleSymbol()
 {
   if (this->symbol == 'X')
-	this->symbol = 'O';
+    this->symbol = 'O';
   else
-	this->symbol = 'X';
+    this->symbol = 'X';
 }
 
 Player::~Player() { --p_count; }

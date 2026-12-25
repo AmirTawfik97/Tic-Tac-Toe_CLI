@@ -1,9 +1,9 @@
 #pragma once
 
-enum class RoundStatus 
+enum class RoundStatus
 {
-    Win, 
-    Draw, 
+    Win,
+    Draw,
     Pass,
     MAX = Pass
 };

@@ -1,26 +1,24 @@
 #include "GameEngine.h"
 
-GameEngine* GameEngine::gameEngine_Ptr = nullptr;
+GameEngine *GameEngine::gameEngine_Ptr = nullptr;
 int GameEngine::round = 1;
 
-GameEngine::GameEngine() : winner{ NULL }
+GameEngine::GameEngine() : winner{NULL}
 {
 
     int gameMode = 0;
-    cout << "\t\t\tT I C -- T A C -- T O E -- G A M E\t\t\t" << endl;
-    cout << "\t\t\t**********************************" << endl;
-    //cout << "Main Menu:" << endl;
-    //cout << "1 - Singleplayer" << endl;
-    //cout << "1 - Multiplayer" << endl;
-    string player1Name = "Player 1";
-    string player2Name = "Player 2";
+    std::cout << "\t\t\tT I C -- T A C -- T O E -- G A M E\t\t\t" << std::endl;
+    std::cout << "\t\t\t**********************************" << std::endl;
+
+    std::string player1Name = "Player 1";
+    std::string player2Name = "Player 2";
     int randVal = 0;
     srand(time(0));
     randVal = (rand() % (2 - 1 + 1)) + 1;
-    cout << "Enter Player 1 Name: ";
-    cin >> player1Name;
-    cout << "Enter Player 2 Name: ";
-    cin >> player2Name;
+    std::cout << "Enter Player 1 Name: ";
+    std::cin >> player1Name;
+    std::cout << "Enter Player 2 Name: ";
+    std::cin >> player2Name;
     switch (randVal)
     {
     case 1:
@@ -33,78 +31,74 @@ GameEngine::GameEngine() : winner{ NULL }
         break;
     }
     mode = GameMode::MP;
-    cout << "***********************************" << endl;
+    std::cout << "***********************************" << std::endl;
 
     while (maxScore == 0 || maxScore > 10)
     {
-        cout << "Set Maximum Score: ";
-        cin >> maxScore;
-        cout << "Invalid Max score. Enter Score between 1 and 10" << endl;
+        std::cout << "Set Maximum Score: ";
+        std::cin >> maxScore;
+        std::cout << "Invalid Max score. Enter Score between 1 and 10" << std::endl;
     }
 
-    cout << "***********************************" << endl;
+    std::cout << "***********************************" << std::endl;
 
+    std::cout << playerList[0] << "\n"
+              << "------------------\n"
+              << playerList[1] << std::endl;
+    std::cout << "***********************************" << std::endl;
+    std::cout << "     |     |     \n"
+              << "  " << "1" << "  |  " << "2" << "  |  " << "3" << " \n"
+              << "_____|_____|_____\n"
+              << "     |     |     \n"
+              << "  " << "4" << "  |  " << "5" << "  |  " << "6" << " \n"
+              << "_____|_____|_____\n"
+              << "     |     |     \n"
+              << "  " << "7" << "  |  " << "8" << "  |  " << "9" << " \n"
+              << "     |     |     " << std::endl;
 
-    cout << playerList[0] << "\n" << "------------------\n" << playerList[1] << endl;
-    cout << "***********************************" << endl;
-    cout <<
-        "     |     |     \n"
-        << "  " << "1" << "  |  " << "2" << "  |  " << "3" << " \n"
-        << "_____|_____|_____\n"
-        << "     |     |     \n"
-        << "  " << "4" << "  |  " << "5" << "  |  " << "6" << " \n"
-        << "_____|_____|_____\n"
-        << "     |     |     \n"
-        << "  " << "7" << "  |  " << "8" << "  |  " << "9" << " \n"
-        << "     |     |     " << endl;
-
-    cout << "***********************************" << endl;
+    std::cout << "***********************************" << std::endl;
     if (playerList[0].getSymbol() == 'X')
         currPlayer = playerList;
     else
         currPlayer = playerList + 1;
 
     map = Map();
-
 }
-
-
 
 void GameEngine::StartNewGame()
 {
     int gameMode = 0;
-    cout << "\t\t\tT I C -- T A C -- T O E -- G A M E\t\t\t" << endl;
-    cout << "\t\t\t**********************************" << endl;
-    cout << "Main Menu:" << endl;
-    // cout << "1 - Singleplayer" << endl;
-    cout << "1 - Multiplayer Local" << endl;
+    std::cout << "\t\t\tT I C -- T A C -- T O E -- G A M E\t\t\t" << std::endl;
+    std::cout << "\t\t\t**********************************" << std::endl;
+    std::cout << "Main Menu:" << std::endl;
+
+    std::cout << "1 - Multiplayer Local" << std::endl;
 
     while (gameMode != 1)
-        cin >> gameMode;
-
+        std::cin >> gameMode;
 }
 void GameEngine::printMap() const
 {
-    cout << map << endl;
+    std::cout << map << std::endl;
 }
 
 void GameEngine::showPlayerScores() const
 {
-    cout << playerList[0] << endl;
-    cout << "***********************************" << endl;
-    cout << playerList[1] << endl;
+    std::cout << playerList[0] << std::endl;
+    std::cout << "***********************************" << std::endl;
+    std::cout << playerList[1] << std::endl;
 }
 
 void GameEngine::startRound()
 {
-    cout << "Round " << round << ":" << endl;
-    cout << currPlayer->getName() << " starts" << endl;
-    cout << "***********************************" << endl;
+    std::cout << "Round " << round << ":" << std::endl;
+    std::cout << currPlayer->getName() << " starts" << std::endl;
+    std::cout << "***********************************" << std::endl;
     printMap();
-    cout << "***********************************" << endl;
+    std::cout << "***********************************" << std::endl;
 }
 
-ErrorType GameEngine::playerInput(Player* currPlayer, int pos)
+ErrorType GameEngine::playerInput(Player *currPlayer, int pos)
 {
     if (pos >= 1 || pos <= 9)
     {
@@ -117,16 +111,16 @@ ErrorType GameEngine::playerInput(Player* currPlayer, int pos)
         return ErrorType::out_of_bound;
 }
 
-void GameEngine::terminateRound(Player* winner)
+void GameEngine::terminateRound(Player *winner)
 {
     if (winner != NULL)
     {
         winner->incrementScore();
-        cout << winner->getName() << " Won this round!" << endl;
+        std::cout << winner->getName() << " Won this round!" << std::endl;
     }
     else
     {
-        cout << "This Round is a draw!" << endl;
+        std::cout << "This Round is a draw!" << std::endl;
     }
 
     ++round;
@@ -140,7 +134,6 @@ void GameEngine::terminateRound(Player* winner)
         currPlayer = playerList + 1;
 
     map.resetMap();
-
 }
 
 RoundStatus GameEngine::checkWinner()
@@ -184,13 +177,13 @@ void GameEngine::terminateGame()
 {
     if (playerList[0].getScore() > playerList[1].getScore())
     {
-        cout << "!!!" << playerList[0].getName() << " is WINNER !!!" << endl;
+        std::cout << "!!!" << playerList[0].getName() << " is WINNER !!!" << std::endl;
     }
     else
-        cout << "!!! " << playerList[1].getName() << " is WINNER !!!" << endl;
+        std::cout << "!!! " << playerList[1].getName() << " is WINNER !!!" << std::endl;
 }
 
-Player* GameEngine::getCurrentPlayer() const
+Player *GameEngine::getCurrentPlayer() const
 {
     return this->currPlayer;
 }
@@ -203,7 +196,7 @@ void GameEngine::switchCurrentPlayer()
         currPlayer = playerList;
 }
 
-Player* GameEngine::getWinner()
+Player *GameEngine::getWinner()
 {
     return this->winner;
 }
@@ -218,12 +211,12 @@ void GameEngine::resetWinner()
     this->winner = NULL;
 }
 
-void GameEngine::setMap(const Player* curr, const int pos)
+void GameEngine::setMap(const Player *curr, const int pos)
 {
     map.updateMap(pos, curr->getSymbol());
 }
 
-GameEngine* GameEngine::getInstance()
+GameEngine *GameEngine::getInstance()
 {
     if (gameEngine_Ptr == NULL)
     {
