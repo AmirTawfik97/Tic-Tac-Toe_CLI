@@ -30,9 +30,9 @@ The first player to reach the maximum score wins the match.
 
 ## Milestones
 
-- [x] 1. Core Code (CLI)
-- [ ] 2. AI Integration (Human vs AI)
-- [ ] 3. GUI (Qt)
+- ✅ 1. Core Code (CLI)
+- 🚧 2. AI Integration (Human vs AI)
+- 🚧 3. GUI (Qt)
 
 ## Requirements
 
