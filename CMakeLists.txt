@@ -16,7 +16,10 @@ file(GLOB_RECURSE SOURCE_FILES
 )
 
 # Create executable
-add_executable(TicTacToe ${SOURCE_FILES})
+add_executable(TicTacToe 
+              ${CMAKE_SOURCE_DIR}/main.cpp
+              ${SOURCE_FILES}
+)
 
 # Include headers
 target_include_directories(TicTacToe PRIVATE ${INC_DIR})
