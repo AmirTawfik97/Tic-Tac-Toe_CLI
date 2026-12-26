@@ -1,4 +1,4 @@
-# Tic-Tac-Toe CLI
+# Tic-Tac-Toe
 
 A Simple C++ written game of X-O
 
@@ -30,7 +30,7 @@ The first player to reach the maximum score wins the match.
 
 ## Milestones
 
-- [x] 1. Core Code
+- [x] 1. Core Code (CLI)
 - [ ] 2. AI Integration (Human vs AI)
 - [ ] 3. GUI (Qt)
 
