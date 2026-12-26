@@ -56,7 +56,7 @@ ollama pull llama3.2
 |---|---|
 | Git | To clone the repository |
 | CMake 3.16 or newer | Configures and runs the build |
-| C++17 compiler | CMake needs one installed to build the project |
+| C++20 compiler | CMake needs one installed to build the project |
 | Ollama and a model | To work on AI integration |
 
 Libraries to comuniocate with model:
