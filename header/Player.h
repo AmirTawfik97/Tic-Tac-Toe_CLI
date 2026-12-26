@@ -23,7 +23,7 @@ public:
   Player& operator=(const Player& player) = default;
   Player& operator=(Player&& player) = default;
 
-  bool operator==(const Player& player);
+  bool operator==(const Player& player) const;
 
   virtual void print(std::ostream& os) const override;
 

@@ -27,7 +27,7 @@ Player::Player(const Player& player)
 {
 }
 
-bool Player::operator==(const Player& player)
+bool Player::operator==(const Player& player) const
 {
   if (name == player.name &&
     symbol == player.symbol &&

@@ -1,5 +1,7 @@
 #pragma once
 
+
+#include "HelperMethods.h"
 #include "Map.h"
 #include "Player.h"
 
@@ -13,9 +15,9 @@ enum class ErrorType
 
 enum class GameMode
 {
-  SP = 1,
-  MP = 2,
-  MAX = MP
+  PvE = 1,
+  PvP = 2,
+  MAX = PvP
 };
 
 enum class RoundStatus
@@ -41,12 +43,12 @@ private:
   static GameEngine* gameEngine_Ptr;
   GameEngine();
 
+
 public:
   static GameEngine* getInstance();
   GameEngine(const GameEngine& GEngine) = delete;
 
-  // Game Engine Functions
-
+  /* Game Engine Functions */ 
   void StartNewGame();
   void showPlayerScores() const;
   void printMap() const;
@@ -56,12 +58,9 @@ public:
   bool maxScoreReached();
   void terminateRound(Player* winner = NULL);
   void terminateGame();
-
   Player* getCurrentPlayer() const;
   void switchCurrentPlayer();
   Player* getWinner();
-  void setWinner(Player winner);
-  void resetWinner();
   void setMap(const Player* curr, const int pos);
 
   virtual ~GameEngine();
