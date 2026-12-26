@@ -9,7 +9,7 @@ This Project is a demo for C++ programming concepts like `OOP`, use of Design Pa
 ## Features
 
 - Local two-player mode
-- Local player vs AI mode
+- Player vs AI mode
 
 ## How to play
 

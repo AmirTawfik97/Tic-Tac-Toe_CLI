@@ -24,7 +24,8 @@ int main()
 			do
 			{
 				std::cout << std::format("{}'s input: ", game->getCurrentPlayer()->getName());
-				inputStatus = game->playerInput(game->getCurrentPlayer(), readInt());
+				pos = readInt();
+				inputStatus = game->playerInput(game->getCurrentPlayer(), pos);
 				switch (inputStatus)
 				{
 				case ErrorType::NoErr:

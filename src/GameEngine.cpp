@@ -79,10 +79,14 @@ void GameEngine::StartNewGame()
     std::cout << "\t\t\t**********************************" << std::endl;
     std::cout << "Main Menu:" << std::endl;
 
-    std::cout << "1 - Multiplayer Local" << std::endl;
+    std::cout << "1 - Human vs Human" << std::endl;
+    std::cout << "2 - Human vs AI" << std::endl;
 
-    while (gameMode != 1)
-        std::cin >> gameMode;
+    while (gameMode != 1 || gameMode!= 2)
+    {
+        gameMode = readInt();
+    }
+        
 }
 void GameEngine::printMap() const
 {
