@@ -16,9 +16,9 @@ GameEngine::GameEngine() : winner{ NULL }
     srand(time(0));
     randVal = (rand() % (2 - 1 + 1)) + 1;
     std::cout << "Enter Player 1 Name: ";
-    std::cin >> player1Name;
+    std::getline(std::cin, player1Name);
     std::cout << "Enter Player 2 Name: ";
-    std::cin >> player2Name;
+    std::getline(std::cin, player2Name);
     switch (randVal)
     {
     case 1:
@@ -30,14 +30,21 @@ GameEngine::GameEngine() : winner{ NULL }
         playerList[1] = Player(player2Name, 'X');
         break;
     }
-    mode = GameMode::MP;
+    mode = GameMode::PvP;
     std::cout << "***********************************" << std::endl;
 
-    while (maxScore == 0 || maxScore > 10)
+
+    // Keep Looping till a correct value is enterred
+    for (;;)
     {
-        std::cout << "Set Maximum Score: ";
-        std::cin >> maxScore;
-        std::cout << "Invalid Max score. Enter Score between 1 and 10" << std::endl;
+        std::cout << "Set Maximum Score (1-10): ";
+        const int value = readInt();
+        if (value >= 1 && value <= 10)
+        {
+            maxScore = value;
+            break;
+        }
+        std::cerr << "Invalid max score. Enter a score between 1 and 10." << std::endl;
     }
 
     std::cout << "***********************************" << std::endl;
@@ -100,7 +107,7 @@ void GameEngine::startRound()
 
 ErrorType GameEngine::playerInput(Player* currPlayer, int pos)
 {
-    if (pos >= 1 || pos <= 9)
+    if (pos >= 1 && pos <= 9)
     {
         if (map.getPos(pos) == ' ')
             return ErrorType::NoErr;
@@ -199,16 +206,6 @@ void GameEngine::switchCurrentPlayer()
 Player* GameEngine::getWinner()
 {
     return this->winner;
-}
-
-void GameEngine::setWinner(Player winner)
-{
-    this->winner = &winner;
-}
-
-void GameEngine::resetWinner()
-{
-    this->winner = NULL;
 }
 
 void GameEngine::setMap(const Player* curr, const int pos)

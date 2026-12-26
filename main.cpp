@@ -1,4 +1,6 @@
-#include "GameEngine.h"
+#include "header/GameEngine.h"
+#include "header/HelperMethods.h"
+#include <format>
 
 int main()
 {
@@ -15,17 +17,14 @@ int main()
 	/* Game Super Loop */
 	for (;;)
 	{
-
 		game->startRound();
-		game->resetWinner();
 		/* Round Super Loop */
 		for (;;)
 		{
 			do
 			{
-				std::cout << game->getCurrentPlayer()->getName() << "'s input: ";
-				std::cin >> pos;
-				inputStatus = game->playerInput(game->getCurrentPlayer(), pos);
+				std::cout << std::format("{}'s input: ", game->getCurrentPlayer()->getName());
+				inputStatus = game->playerInput(game->getCurrentPlayer(), readInt());
 				switch (inputStatus)
 				{
 				case ErrorType::NoErr:
